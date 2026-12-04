@@ -1,4 +1,4 @@
-# Network Labs
+# Network Projects
 
 A growing collection of my hands-on network engineering labs. Each lab includes the topology, configurations, verification and troubleshooting steps.
 

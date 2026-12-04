@@ -1,0 +1,16 @@
+flowchart TB
+  ISP1["ISP1 (2901)<br/>VLAN 10 path"]
+  ISP2["ISP2 (2901)<br/>VLAN 20 path"]
+  R1["R1 (2911)<br/>PBR · NAT · DHCP"]
+  SW1["SW1 (3560-24PS)<br/>SVIs · DHCP Relay"]
+  PC0["PC0<br/>VLAN 10"]
+  PC1["PC1<br/>VLAN 10"]
+  PC2["PC2<br/>VLAN 20"]
+  PC3["PC3<br/>VLAN 20"]
+  ISP1 ---|"G0/0 to G0/1<br/>203.0.113.0/24"| R1
+  ISP2 ---|"G0/0 to G0/2<br/>198.51.100.0/24"| R1
+  R1 ---|"G0/0 to Fa0/1<br/>10.1.1.0/24, OSPF"| SW1
+  SW1 --- PC0
+  SW1 --- PC1
+  SW1 --- PC2
+  SW1 --- PC3

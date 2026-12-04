@@ -1,0 +1,12 @@
+flowchart LR
+  subgraph INSIDE["INSIDE - private 192.168.1.0/24"]
+    PC1["PC1<br/>.11"] ---|Fa0/1| SW["SW1<br/>2960"]
+    PC2["PC2<br/>.12"] ---|Fa0/2| SW
+    PC3["PC3<br/>.13"] ---|Fa0/3| SW
+    WEB["WEB server<br/>.100"] ---|Fa0/4| SW
+  end
+  SW ---|"G0/1 to G0/0 (.254)"| R1["R1 - 2911<br/>NAT router"]
+  subgraph OUTSIDE["OUTSIDE - public"]
+    ISP["ISP - 2901"] ---|"G0/1<br/>8.8.8.0/24"| NET["INTERNET server<br/>8.8.8.8"]
+  end
+  R1 ---|"G0/1 .1 to G0/0 .2<br/>203.0.113.0/30"| ISP
